@@ -1,0 +1,171 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ShopUI.cs" id="1_shop"]
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.11, 0.15, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "МАГАЗИН МЕЖДУ БОЯМИ"
+
+[node name="GoldLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Золото: 100"
+
+[node name="ItemsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="ShieldCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/ItemsContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/ShieldCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/ShieldCard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/ShieldCard/HBoxContainer/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Щит компилятора (150 монет, одноразовый)"
+
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/ShieldCard/HBoxContainer/Info"]
+layout_mode = 2
+text = "Спасает от одного неверного ответа или попадания в красную AoE-зону."
+
+[node name="BuyShieldButton" type="Button" parent="MarginContainer/VBoxContainer/ItemsContainer/ShieldCard/HBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Купить (150)"
+
+[node name="DebuggerCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/ItemsContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/DebuggerCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/DebuggerCard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/DebuggerCard/HBoxContainer/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Дебаггер 50/50 (80 монет, расходник, клавиша 1)"
+
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/DebuggerCard/HBoxContainer/Info"]
+layout_mode = 2
+text = "Убирает 2 неверных варианта ответа в текущей карточке вопроса."
+
+[node name="BuyDebuggerButton" type="Button" parent="MarginContainer/VBoxContainer/ItemsContainer/DebuggerCard/HBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Купить (80)"
+
+[node name="ScrollCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/ItemsContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/ScrollCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/ScrollCard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/ScrollCard/HBoxContainer/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Свиток документации (60 монет, расходник, клавиша 2)"
+
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/ScrollCard/HBoxContainer/Info"]
+layout_mode = 2
+text = "Показывает подсказку (hint) для текущего вопроса."
+
+[node name="BuyScrollButton" type="Button" parent="MarginContainer/VBoxContainer/ItemsContainer/ScrollCard/HBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Купить (60)"
+
+[node name="SwordCard" type="PanelContainer" parent="MarginContainer/VBoxContainer/ItemsContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/SwordCard"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ItemsContainer/SwordCard/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/SwordCard/HBoxContainer/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Заточка двуручника (200 монет, постоянное улучшение)"
+
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer/ItemsContainer/SwordCard/HBoxContainer/Info"]
+layout_mode = 2
+text = "Правильный ответ быстрее чем за 5 секунд наносит критический урон (2 HP вместо 1)."
+
+[node name="BuySwordButton" type="Button" parent="MarginContainer/VBoxContainer/ItemsContainer/SwordCard/HBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+text = "Купить (200)"
+
+[node name="FooterRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="BackMenuButton" type="Button" parent="MarginContainer/VBoxContainer/FooterRow"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "В главное меню"
+
+[node name="NextBattleButton" type="Button" parent="MarginContainer/VBoxContainer/FooterRow"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "В бой"

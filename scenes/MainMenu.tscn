@@ -1,0 +1,99 @@
+[gd_scene load_steps=2 format=3 uid="uid://captvtlfdwsap"]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenuUI.cs" id="1_mainmenu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mainmenu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.13, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "CODE ARENA 3D"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Low-Poly Boss Rush для Junior/Middle разработчиков"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Золото: 100 | Побеждено боссов: 0/4"
+horizontal_alignment = 1
+
+[node name="StartRushButton" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Начать забег (Boss Rush: 4 босса подряд)"
+
+[node name="BossGrid" type="GridContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="Boss0Button" type="Button" parent="CenterContainer/VBoxContainer/BossGrid"]
+custom_minimum_size = Vector2(350, 72)
+layout_mode = 2
+text = "Страж ООП (Основы ООП)"
+
+[node name="Boss1Button" type="Button" parent="CenterContainer/VBoxContainer/BossGrid"]
+custom_minimum_size = Vector2(350, 72)
+layout_mode = 2
+text = "Архитектор Лабиринта (Алгоритмы)"
+
+[node name="Boss2Button" type="Button" parent="CenterContainer/VBoxContainer/BossGrid"]
+custom_minimum_size = Vector2(350, 72)
+layout_mode = 2
+text = "Хранитель Таблиц (SQL)"
+
+[node name="Boss3Button" type="Button" parent="CenterContainer/VBoxContainer/BossGrid"]
+custom_minimum_size = Vector2(350, 72)
+layout_mode = 2
+text = "Титан Систем (Архитектура ПО)"
+
+[node name="BottomButtons" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ShopButton" type="Button" parent="CenterContainer/VBoxContainer/BottomButtons"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+text = "Магазин улучшений"
+
+[node name="ResetButton" type="Button" parent="CenterContainer/VBoxContainer/BottomButtons"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+text = "Сбросить прогресс"

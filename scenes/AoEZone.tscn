@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss/AoEZone.cs" id="1_aoe"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 1.5
+radius = 2.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 2.6
+bottom_radius = 2.6
+height = 0.04
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+transparency = 1
+albedo_color = Color(0.95, 0.15, 0.15, 0.25)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fill"]
+top_radius = 2.55
+bottom_radius = 2.55
+height = 0.06
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fill"]
+transparency = 1
+albedo_color = Color(1, 0.1, 0.1, 0.65)
+emission_enabled = true
+emission = Color(0.9, 0.1, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[node name="AoEZone" type="Area3D"]
+script = ExtResource("1_aoe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CylinderShape3D_zone")
+
+[node name="BaseRingMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_base")
+
+[node name="FillMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_fill")
+surface_material_override/0 = SubResource("StandardMaterial3D_fill")
